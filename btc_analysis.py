@@ -1,10 +1,22 @@
-import yfinance as yf
 import pandas as pd
 import matplotlib.pyplot as plt
+import ccxt
 
 def main():
     # Fetch BTC data
-    btc = yf.download('BTC-USD', start='2015-01-01', end=None, interval='1h')['Close']
+    exchange = ccxt.binance()
+    ohlcv_list = []
+    since = exchange.parse8601('2017-01-01T00:00:00Z')
+    while True:
+        ohlcv = exchange.fetch_ohlcv('BTC/USDT', timeframe='1h', since=since, limit=1000)
+        if not ohlcv:
+            break
+        ohlcv_list.extend(ohlcv)
+        since = ohlcv[-1][0] + 3600000  # Next hour in ms
+    btc = pd.DataFrame(ohlcv_list, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume'])
+    btc['timestamp'] = pd.to_datetime(btc['timestamp'], unit='ms')
+    btc.set_index('timestamp', inplace=True)
+    btc = btc['close']  # Use closing prices as Series
 
     # Parameters
     lookback_hours = 730 * 24  # 2 years in hours

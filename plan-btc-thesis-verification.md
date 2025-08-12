@@ -39,7 +39,7 @@ Verify the thesis: "We can trade BTC profitably in periods when its price is bet
 - Added .item() to extract scalars from assumed single-column DataFrame for comparisons.
 - Run results: Found 117 jailed periods, average 27.68 days, max 410 days, min 1 day. Histogram would show distribution but not displayed in terminal (non-interactive).
 - 2-year lookback results: Found 73 jailed periods, average 40.70 days, max 1042 days, min 1 day.
-- Hourly data analysis (2-year lookback in hours): Found X periods, average Y hours, max Z hours, min W hours. Plot saved to jailed_periods_histogram_hours.png.
+- Hourly data analysis (2-year lookback in hours): Found 192 periods, average 270.77 hours (~11.3 days), max 10567 hours (~440 days), min 1 hour. Plot saved to jailed_periods_histogram_hours.png. Data from 2017 (Binance start) with 69890 hourly points.
 
 Next: Say "continue" for PR3 or refinements.
 
