@@ -57,7 +57,8 @@ def main():
         plt.title('Distribution of Jailed Period Durations')
         plt.xlabel('Duration (days)')
         plt.ylabel('Frequency')
-        plt.show()
+        plt.savefig('jailed_periods_histogram.png')
+        plt.close()  # Close the figure to free memory
     else:
         print("No jailed periods found.")
 

@@ -38,7 +38,7 @@ Verify the thesis: "We can trade BTC profitably in periods when its price is bet
 - Fixed bug in btc_analysis.py: Made btc a Series, removed unused rolling calcs.
 - Added .item() to extract scalars from assumed single-column DataFrame for comparisons.
 - Run results: Found 117 jailed periods, average 27.68 days, max 410 days, min 1 day. Histogram would show distribution but not displayed in terminal (non-interactive).
-- 2-year lookback results: [Insert summary, e.g., Found A periods, avg B days, max C, min D.]
+- 2-year lookback results: Found 73 jailed periods, average 40.70 days, max 1042 days, min 1 day.
 
 Next: Say "continue" for PR3 or refinements.
 
