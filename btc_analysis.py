@@ -4,10 +4,10 @@ import matplotlib.pyplot as plt
 
 def main():
     # Fetch BTC data
-    btc = yf.download('BTC-USD', start='2015-01-01', end=None)['Close']
+    btc = yf.download('BTC-USD', start='2015-01-01', end=None, interval='1h')['Close']
 
     # Parameters
-    lookback_days = 730  # 2 years for min/max
+    lookback_hours = 730 * 24  # 2 years in hours
 
     # Identify 'jailed' periods: where price is strictly between rolling min and max? But that's always true unless at extremum.
     # Interpretation: Periods where price doesn't break the previous lookback's max/min for a while.
@@ -27,9 +27,9 @@ def main():
     # Function to find jailed periods
     jailed_periods = []
     current_start = None
-    for i in range(lookback_days, len(btc)):
-        prev_min = btc.iloc[i-lookback_days:i].min().item()
-        prev_max = btc.iloc[i-lookback_days:i].max().item()
+    for i in range(lookback_hours, len(btc)):
+        prev_min = btc.iloc[i-lookback_hours:i].min().item()
+        prev_max = btc.iloc[i-lookback_hours:i].max().item()
         current_price = btc.iloc[i].item()
         if current_price < prev_min or current_price > prev_max:
             if current_start is not None:
@@ -47,17 +47,17 @@ def main():
 
     # Statistics
     if jailed_periods:
-        df_periods = pd.DataFrame({'duration_days': jailed_periods})
+        df_periods = pd.DataFrame({'duration_hours': jailed_periods})
         print("Jailed periods found:", len(jailed_periods))
-        print("Average duration:", df_periods['duration_days'].mean())
-        print("Max duration:", df_periods['duration_days'].max())
-        print("Min duration:", df_periods['duration_days'].min() if len(jailed_periods) > 1 else "N/A")
+        print("Average duration (hours):", df_periods['duration_hours'].mean())
+        print("Max duration (hours):", df_periods['duration_hours'].max())
+        print("Min duration (hours):", df_periods['duration_hours'].min() if len(jailed_periods) > 1 else "N/A")
         # Plot histogram
-        plt.hist(df_periods['duration_days'], bins=20)
-        plt.title('Distribution of Jailed Period Durations')
-        plt.xlabel('Duration (days)')
+        plt.hist(df_periods['duration_hours'], bins=20)
+        plt.title('Distribution of Jailed Period Durations (Hours)')
+        plt.xlabel('Duration (hours)')
         plt.ylabel('Frequency')
-        plt.savefig('jailed_periods_histogram.png')
+        plt.savefig('jailed_periods_histogram_hours.png')
         plt.close()  # Close the figure to free memory
     else:
         print("No jailed periods found.")
