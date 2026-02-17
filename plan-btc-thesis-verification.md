@@ -29,4 +29,19 @@ Verify the thesis: "We can trade BTC profitably in periods when its price is bet
 - Risks: Overfitting; past performance ≠ future. Thesis may be false – BTC trends more than ranges.
 - No trading: Just verification, no live trading.
 
+## Progress
+- Committed plan to master (commit 11e3e1b).
+- Created .venv with uv, added deps: yfinance, pandas, matplotlib.
+- Added btc_analysis.py: Fetches BTC data, attempts to identify 'jailed' periods (consecutive days without breaking rolling min/max), computes stats on duration/frequency, plots histogram.
+- Critique: Logic may not perfectly capture 'jailed' – price rarely stays strictly inside prior range without touching bounds. Run and review results; adjust if needed.
+- Initialized pyproject.toml with uv init --app.
+- Fixed bug in btc_analysis.py: Made btc a Series, removed unused rolling calcs.
+- Added .item() to extract scalars from assumed single-column DataFrame for comparisons.
+- Run results: Found 117 jailed periods, average 27.68 days, max 410 days, min 1 day. Histogram would show distribution but not displayed in terminal (non-interactive).
+- 2-year lookback results: Found 73 jailed periods, average 40.70 days, max 1042 days, min 1 day.
+- Hourly data analysis (2-year lookback in hours): Found 192 periods, average 270.77 hours (~11.3 days), max 10567 hours (~440 days), min 1 hour. Plot saved to jailed_periods_histogram_hours.png. Data from 2017 (Binance start) with 69890 hourly points.
+- Updated script to fetch and save only last 2 years of hourly BTC/USDT data to btc_hourly_last_2_years.csv.
+
+Next: Say "continue" for PR3 or refinements.
+
 Update this plan with progress after each commit/PR. 
